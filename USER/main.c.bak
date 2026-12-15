@@ -1,0 +1,50 @@
+#include "stm32f4xx_hal.h"
+#include "bsp_clock.h"
+#include "bsp_uart.h"
+
+volatile uint32_t tick_value = 0;
+extern uint8_t ring_buffer_test(void);
+
+volatile uint8_t rb_test_result = 0;
+
+int main(void)
+{
+    HAL_Init();
+
+    if (bsp_clock_init() != HAL_OK)
+    {
+        while (1)
+        {
+        }
+    }
+		
+		rb_test_result = ring_buffer_test();
+		
+		if (bsp_uart_init(115200) != HAL_OK)
+		{
+				while (1)
+				{
+				}
+		}
+
+		if (bsp_uart_rx_dma_init() != HAL_OK)
+{
+    while (1)
+    {
+    }
+}
+
+if (bsp_uart_rx_start() != HAL_OK)
+{
+    while (1)
+    {
+    }
+}
+		
+    while (1)
+{
+    tick_value = HAL_GetTick();
+}
+}
+
+
